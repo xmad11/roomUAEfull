@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  shadi:
+    build: ./apps/shadi
+    restart: always
+    env_file: ./env/global.env
+    ports:
+      - "3001:3001"
+
+  admin:
+    build: ./apps/admin
+    restart: always
+    env_file: ./env/global.env
+    ports:
+      - "3002:3002"
+
+  rag:
+    build: ./services/rag
+    restart: always
+    env_file: ./env/global.env
+    ports:
+      - "3010:3010"
